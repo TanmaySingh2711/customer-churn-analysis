@@ -82,4 +82,4 @@ The 2,219 customers without add-ons include 1,526 customers without internet, wh
 | Churned customers | 1,869 | 1,869 |
 | Sum of monthly charges | 456,116.60 | 456,116.60 |
 
-The clean file is `data/processed/churn_clean.csv`. To check it against the raw file without Pandas, run `python scripts/verify_results.py`.
+The clean file is `data/churn_clean.csv`. To check it against the raw file without Pandas, run `python scripts/verify_results.py`.

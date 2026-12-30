@@ -1,18 +1,8 @@
-# Python
+# Created by Python and Jupyter
 .venv/
 __pycache__/
 .ipynb_checkpoints/
 
 # Private files
 notes/
-.vscode/
 .claude/settings.local.json
-.env
-
-# Temporary and system files
-*.tmp
-*.part
-*.log
-~$*
-Thumbs.db
-desktop.ini

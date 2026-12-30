@@ -3,14 +3,14 @@
 **This is IBM sample data about a fictional telecom company. It is not data about real customers.**
 
 - **Dataset:** IBM Telco Customer Churn
-- **File:** `raw/Telco-Customer-Churn.csv` (7,043 rows, 21 columns)
+- **File:** `Telco-Customer-Churn.csv` (7,043 rows, 21 columns)
 - **Source:** https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
-- **Licence of the source repository:** Apache License 2.0
+- **Licence of the source repository:** Apache License 2.0, see [LICENSE](LICENSE). It applies to the data files in this folder.
 - **Download date:** 30 December 2026
 - **SHA-256:** `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`
 
 To download the file again and check it, run `python scripts/download_data.py` from the project root.
-The raw file is never edited. The cleaned file is `processed/churn_clean.csv`. Its changes and new columns are explained in [docs/02_data_cleaning.md](../docs/02_data_cleaning.md).
+The raw file is never edited. The cleaned file is `churn_clean.csv`. Its changes and new columns are explained in [docs/02_data_cleaning.md](../docs/02_data_cleaning.md).
 
 ## Columns
 

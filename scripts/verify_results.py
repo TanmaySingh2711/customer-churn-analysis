@@ -2,6 +2,7 @@
 
 This script uses only the Python standard library, so it is a separate check of the Pandas work.
 """
+
 import csv
 import sys
 from collections import defaultdict
@@ -9,8 +10,8 @@ from pathlib import Path
 from statistics import median, quantiles
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-RAW_FILE = DATA / "raw" / "Telco-Customer-Churn.csv"
-CLEAN_FILE = DATA / "processed" / "churn_clean.csv"
+RAW_FILE = DATA / "Telco-Customer-Churn.csv"
+CLEAN_FILE = DATA / "churn_clean.csv"
 
 # Clean column name: raw column name
 COLUMNS = {

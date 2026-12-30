@@ -10,6 +10,7 @@
 | 4 | Test the findings with statistics: [04_statistical_tests.md](04_statistical_tests.md) | Done |
 | 5 | Simple model for question 10: [05_churn_model.md](05_churn_model.md) | Done |
 | 6 | Present the results: [06_insights_and_recommendations.md](06_insights_and_recommendations.md) and [README.md](../README.md) | Done |
+| Extra | Add a licence, tests, a setup script and automatic checks: [ci.yml](../.github/workflows/ci.yml) | Done |
 
 The project is complete.
 

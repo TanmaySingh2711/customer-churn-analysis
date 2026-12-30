@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+# Errors, unused code, import order, likely bugs and old syntax
+select = ["E", "F", "W", "I", "B", "UP"]
+# E501: long lines are allowed in notebooks. B905: strict zip is not needed here.
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
+
+# Tools for checking the code: python -m pip install --group dev
+[dependency-groups]
+dev = ["ruff==0.17.8", "pytest==9.2.0"]

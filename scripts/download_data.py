@@ -1,13 +1,16 @@
 """Download the IBM Telco churn dataset and check that it is the expected file."""
+
 import csv
 import hashlib
-import io
 import sys
 import urllib.request
+from http.client import HTTPException
 from pathlib import Path
 
-URL = "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
-RAW_FILE = Path(__file__).resolve().parents[1] / "data" / "raw" / "Telco-Customer-Churn.csv"
+URL = (
+    "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+)
+RAW_FILE = Path(__file__).resolve().parents[1] / "data" / "Telco-Customer-Churn.csv"
 EXPECTED = {
     "size in bytes": 970457,
     "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
@@ -22,7 +25,8 @@ EXPECTED = {
 
 def measure(data):
     """Return the actual value for every expected check."""
-    reader = csv.DictReader(io.StringIO(data.decode("utf-8")))
+    # A damaged file must give FAIL lines and not a crash
+    reader = csv.DictReader(data.decode("utf-8", errors="replace").splitlines())
     rows = list(reader)
     return {
         "size in bytes": len(data),
@@ -52,8 +56,12 @@ def main():
         data = RAW_FILE.read_bytes()
     else:
         print("Downloading the dataset...")
-        with urllib.request.urlopen(URL, timeout=60) as response:
-            data = response.read()
+        try:
+            with urllib.request.urlopen(URL, timeout=60) as response:
+                data = response.read()
+        except (OSError, HTTPException) as error:
+            print(f"FAIL: the download did not work: {error}")
+            return 1
 
     if not is_correct(data):
         print("FAIL: this is not the expected file. Nothing was saved or changed.")

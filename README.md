@@ -1,202 +1,321 @@
 # Customer Churn Analysis
 
-An analysis of 7,043 telecom customers in Python and Pandas that shows which groups leave most often and where a company could act first.
+[![CI status](https://github.com/TanmaySingh2711/customer-churn-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/TanmaySingh2711/customer-churn-analysis/actions/workflows/ci.yml)
 
-> **Note:** this project uses IBM sample data about a fictional telecom company. It is not data about real customers.
+A Python project that finds which telecom customers leave most often, and helps a company decide where to act first.
 
-## Key results
-
-| Customers | Churned customers | Churn rate | Monthly charges linked to churn |
-|---:|---:|---:|---:|
-| 7,043 | 1,869 | 26.54% | 139,130.85 charge units (30.50% of all) |
-
-- **Highest-risk group:** 70.20% of new month-to-month customers with fiber optic internet left. They are 34.40% of all churned customers.
-- **First year:** 55.48% of churned customers left within 12 months. In month 1, the churn rate is 61.99%.
-- **Contract:** churn is 42.71% for month-to-month contracts and 2.83% for two-year contracts.
-- **Price:** churned customers pay more overall, but less than customers with the same internet type who stayed.
+**The short answer:** 1,869 of 7,043 customers left (26.54%). The highest-risk group is new customers with a month-to-month contract and fiber optic internet. 70.20% of them left.
 
 ![Heatmap of churn rate by contract, tenure and internet service. New month-to-month customers with fiber optic have the highest rate, 70.20%.](images/churn_by_combination.png)
 
-All insights and recommendations: [docs/06_insights_and_recommendations.md](docs/06_insights_and_recommendations.md)
+> The data is an IBM sample about a fictional telecom company. These are not real customers.
 
-## Business problem
+## Table of contents
 
-A telecom company is losing customers. It wants to know which customers leave and where to act first.
-The analysis is made for a retention manager, a marketing manager and a customer support head.
-Churn means that the customer left within the last month. The data is one snapshot, so it shows who left, but not why or when others will leave.
+- [About the project](#about-the-project)
+- [Key features](#key-features)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Example](#example)
+- [Dataset](#dataset)
+- [The model](#the-model)
+- [Tests and checks](#tests-and-checks)
+- [Limitations](#limitations)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author and credits](#author-and-credits)
 
-## Tools
+## About the project
 
-Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, scikit-learn, Jupyter, Git and GitHub
+"Churn" means that a customer leaves the company. In this data, it means the customer left within the last month.
 
-## Skills shown
+**The problem:** a telecom company is losing customers. It cannot contact everyone, so it needs to know which groups leave most often and how much of its monthly charges they stand for.
 
-| Skill | Where it is used |
+This project takes the customer data from the raw file to clear recommendations. You can read the findings here on GitHub, or run everything again on your own computer.
+
+**Goals**
+
+- Clean the raw data without changing the original file
+- Answer [10 business questions](docs/01_project_definition.md#b-business-questions) about contracts, tenure, prices, services and payment
+- Check with statistics if the differences could be random
+- See how well a simple model can spot customers at risk
+- Turn the results into actions that a team can test
+
+## Key features
+
+- **Data cleaning:** finds blanks hidden as text, fixes types and names, and adds 5 useful columns.
+- **Churn analysis:** compares churn rates by group and always shows how many customers are in each group.
+- **Statistical tests:** checks if a difference could be luck, and measures how strong it is.
+- **Churn model:** gives each customer a score, so that customers can be ranked by risk.
+- **Recommendations:** 6 insights, each with an action, an owner and a way to measure it.
+- **Separate check of the numbers:** a script calculates the main results again without Pandas.
+- **Automatic checks:** GitHub Actions runs the code checks, tests, notebooks and result checks on every push.
+
+## Results
+
+| Finding | Numbers |
 |---|---|
-| Data cleaning and checks | [01_data_cleaning.ipynb](notebooks/01_data_cleaning.ipynb): hidden blanks, types, logic checks, new columns |
-| Analysis with Pandas | [02_exploratory_analysis.ipynb](notebooks/02_exploratory_analysis.ipynb): groupby, agg, pivot_table, melt, cut |
-| Charts | [02_exploratory_analysis.ipynb](notebooks/02_exploratory_analysis.ipynb): one clear style for all charts |
-| Statistical tests | [03_statistical_tests.ipynb](notebooks/03_statistical_tests.ipynb): chi-square, Mann-Whitney U, Holm correction |
-| Effect sizes and confidence intervals | [03_statistical_tests.ipynb](notebooks/03_statistical_tests.ipynb): Cramér's V, rank-biserial correlation, Wilson intervals |
-| Simple model with fair evaluation | [04_churn_model.ipynb](notebooks/04_churn_model.ipynb): pipeline, baseline, cross-validation, separate test data |
-| Business communication | [06_insights_and_recommendations.md](docs/06_insights_and_recommendations.md): insights, owners, KPIs and limits |
+| Overall churn | 26.54% of customers, linked to 30.50% of all monthly charges |
+| Highest-risk group | Month-to-month, first 12 months, fiber optic: 916 customers, 70.20% left |
+| Share of that group | 34.40% of all customers who left |
+| Contract | Month-to-month 42.71%, one year 11.27%, two year 2.83% |
+| Tenure | 47.44% in the first 12 months, 9.51% after 48 months |
+| Internet service | Fiber optic 41.89%, DSL 18.96%, no internet 7.40% |
+| Payment method | Electronic check 45.29%, other methods 15.24% to 19.11% |
+| Gender | No evidence of a difference (p = 0.470) |
 
-## Analysis highlights
-
-**Contract type** has the strongest link with churn among the 10 category columns tested (Cramér's V 0.410).
+**Contract type has the strongest link with churn** among the 10 category columns tested.
 
 ![Bar chart of churn rate by contract type: month-to-month 42.71%, one year 11.27%, two year 2.83%](images/churn_by_contract.png)
 
-**Tenure:** churn is highest in the first months and falls as customers stay longer. The median tenure is 10 months for churned customers and 38 months for customers who stayed.
+**The first months are the riskiest.** In month 1, the churn rate is 61.99%.
 
 ![Line chart of churn rate by tenure in months, falling from 61.99% in month 1 to below 2% in month 72](images/churn_by_tenure_month.png)
 
-**Add-on services:** churn is lower among internet customers with online security (14.61% against 41.77%) or tech support (15.17% against 41.64%). Part of this overlaps with other factors: in the model, both services add little.
+**Price is not as simple as it looks.** Overall, customers who left were paying more. But when you compare customers with the same internet type, those who left were paying less. This is called Simpson's paradox.
 
-![Grouped bar chart of churn rate with and without each of the six add-on services, internet customers only](images/churn_by_addon.png)
-
-**Strength of each relationship:** with many customers, even a tiny difference can be statistically significant. So the project ranks the columns by effect size. For gender, there is no evidence of a difference (p = 0.470).
-
-![Bar chart of Cramér's V for 10 columns, from contract with 0.410 to gender with 0.009](images/cramers_v_ranking.png)
-
-Example: this code finds the groups with the highest churn and ignores groups with fewer than 50 customers.
-
-```python
-import pandas as pd
-
-customers = pd.read_csv("data/processed/churn_clean.csv")
-groups = customers.groupby(["contract", "tenure_group", "internet_service"]).agg(
-    customers=("churn_flag", "size"),
-    churn_rate=("churn_flag", "mean"),
-)
-large_groups = groups[groups["customers"] >= 50]
-print(large_groups.sort_values("churn_rate", ascending=False).head(5))
-```
-
-## A result that changed inside groups
-
-1. Overall, churned customers pay more per month than customers who stayed.
-2. Inside each internet type, they pay less. Without internet, the gap is very small.
-3. Fiber optic has both the highest charges and the highest churn, so it pulls the overall result up. This is called Simpson's paradox.
-
-| Median monthly charges (charge units) | Stayed | Churned |
+| Median monthly charges (charge units) | Stayed | Left |
 |---|---:|---:|
 | All customers | 64.43 | 79.65 |
 | DSL | 59.75 | 49.25 |
 | Fiber optic | 94.80 | 87.55 |
 | No internet | 20.15 | 20.00 |
 
-## The model in short
+The dataset does not name a currency, so amounts are written as "charge units".
 
-A logistic regression gives each customer a churn score. It is a small extra part of the project and is not ready for real use.
+What to do with these findings: [insights and recommendations](docs/06_insights_and_recommendations.md).
 
-| Test data (1,409 customers) | ROC-AUC | Recall | Precision | Accuracy |
-|---|---:|---:|---:|---:|
-| Baseline: always predicts "stays" | 0.500 | 0.000 | 0.000 | 0.735 |
-| Chosen model: balanced logistic regression | 0.839 | 0.775 | 0.508 | 0.741 |
+## How it works
 
-- **Why accuracy is not the main measure:** the baseline has almost the same accuracy, but it finds no churned customer.
-- **In real counts:** the model found 290 of 374 churned customers and missed 84. It also flagged 281 loyal customers by mistake.
-- **Top 20%:** the 282 customers with the highest scores include 188 churned customers, which is 50.27% of all churned test customers. A random 20% would include about 75.
+```mermaid
+flowchart TD
+    raw["Raw data<br/>Telco-Customer-Churn.csv"] --> clean_nb["01 Data cleaning"]
+    clean_nb --> clean["Clean data<br/>churn_clean.csv"]
+    clean --> explore["02 Exploratory analysis"]
+    clean --> tests["03 Statistical tests"]
+    clean --> model["04 Churn model"]
+    explore --> images["Charts in images/"]
+    tests --> images
+    model --> images
+    raw --> verify["verify_results.py"]
+    clean --> verify
+```
 
-## The 10 business questions
+1. **Clean:** notebook 01 checks the raw file, fixes 11 blank values, and saves a clean file.
+2. **Explore:** notebook 02 calculates churn rates and draws charts for each question.
+3. **Test:** notebook 03 checks which differences are more than luck, and how strong they are.
+4. **Model:** notebook 04 trains a simple model and tests it on customers it has not seen.
+5. **Verify:** a separate script compares the clean file with the raw file and calculates the main results again.
 
-| No. | Question | Short answer | Notebook |
-|---:|---|---|---|
-| 1 | What is the overall churn rate and the linked revenue? | 26.54%, linked to 30.50% of monthly charges | [02](notebooks/02_exploratory_analysis.ipynb) |
-| 2 | How does churn differ by contract type? | Month-to-month 42.71%, one year 11.27%, two year 2.83% | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 3 | How does churn change with tenure? | From 47.44% in the first 12 months to 9.51% after 48 months | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 4 | Do customers who left pay higher monthly charges? | Yes overall, but not inside the same internet type | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 5 | How does churn differ by internet service? | Fiber optic 41.89%, DSL 18.96%, no internet 7.40% | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 6 | Which add-on services go with lower churn? | Online security and tech support most, streaming only a little | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 7 | How does churn differ by payment method and paperless billing? | Electronic check is highest (45.29%); paperless 33.57%, not paperless 16.33% | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 8 | How does churn differ by customer profile? | Higher among senior citizens (41.68%), lower with a partner or dependents, no evidence for gender | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 9 | Which combinations have the highest churn? | Month-to-month, 0-12 months, fiber optic: 70.20% of 916 customers | [02](notebooks/02_exploratory_analysis.ipynb), [03](notebooks/03_statistical_tests.ipynb) |
-| 10 | Which factors help most to predict churn? | Internet service, tenure and contract; ROC-AUC 0.839 | [04](notebooks/04_churn_model.ipynb) |
+The written findings for each step are in [docs/](docs).
 
-## Folder structure
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Data | Pandas, NumPy |
+| Charts | Matplotlib, Seaborn |
+| Statistics | SciPy |
+| Model | scikit-learn |
+| Notebooks | Jupyter (ipykernel, nbconvert) |
+| Code checks | Ruff, pytest, GitHub Actions |
+
+## Project structure
 
 ```text
 customer-churn-analysis/
-├── .claude/
-│   └── settings.json
+├── .github/workflows/ci.yml           Automatic checks
 ├── data/
-│   ├── processed/
-│   │   └── churn_clean.csv
-│   ├── raw/
-│   │   └── Telco-Customer-Churn.csv
-│   └── README.md
+│   ├── Telco-Customer-Churn.csv       Raw data, never changed
+│   ├── churn_clean.csv                Clean data, made by notebook 01
+│   ├── LICENSE                        Apache License 2.0, for the data
+│   └── README.md                      Meaning of every column
 ├── docs/
-│   ├── 01_project_definition.md
+│   ├── 01_project_definition.md       Questions, definitions and method
 │   ├── 02_data_cleaning.md
 │   ├── 03_exploratory_analysis.md
 │   ├── 04_statistical_tests.md
 │   ├── 05_churn_model.md
 │   └── 06_insights_and_recommendations.md
-├── images/                  (15 charts)
+├── images/                            15 charts made by the notebooks
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
 │   ├── 02_exploratory_analysis.ipynb
 │   ├── 03_statistical_tests.ipynb
 │   └── 04_churn_model.ipynb
 ├── scripts/
-│   ├── download_data.py
-│   └── verify_results.py
-├── .gitattributes
-├── .gitignore
-├── CLAUDE.md
-├── README.md
-└── requirements.txt
+│   ├── download_data.py               Gets the raw data and checks it
+│   ├── setup_project.py               Sets up the project
+│   └── verify_results.py              Checks the main results
+├── tests/                             Tests for the download and verify scripts
+├── LICENSE
+├── pyproject.toml                     Settings and tools for code checks
+└── requirements.txt                   Packages with exact versions
 ```
 
-## How to run it
+## Installation
 
-You need Python 3.12 or later, because the exact package versions in `requirements.txt` need a recent version. The project was built with Python 3.15.3. Download the project, open a terminal in its folder and run these commands.
+**You need:**
 
-**Windows (PowerShell)**
+- Python 3.12 or later (the project was built with 3.15.3)
+- Git, to download the project
+- An internet connection, to install the packages
+
+You do not need an API key, a database or a GPU. There are no environment variables to set.
+
+**1. Download the project**
+
+```bash
+git clone https://github.com/TanmaySingh2711/customer-churn-analysis.git
+cd customer-churn-analysis
+```
+
+**2. Run the setup script**
+
+Windows:
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python scripts/download_data.py
-.venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/01_data_cleaning.ipynb notebooks/02_exploratory_analysis.ipynb notebooks/03_statistical_tests.ipynb notebooks/04_churn_model.ipynb
+py scripts/setup_project.py
+```
+
+macOS and Linux:
+
+```bash
+python3 scripts/setup_project.py
+```
+
+The script creates a `.venv` folder, installs the packages, and checks the data and the results. It ends with `Setup is complete.`
+
+## Usage
+
+**Read the analysis:** open the notebooks on GitHub. The tables and charts are already saved in them.
+
+**Work with the notebooks:** open the project in VS Code or another editor that supports Jupyter notebooks. Choose the Python from `.venv` as the kernel, and run the notebooks in order from 01 to 04.
+
+**Run everything from the terminal:** the first command runs all notebooks and saves the new outputs and charts. The second one checks the results.
+
+Windows (PowerShell):
+
+```powershell
+.venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 .venv\Scripts\python scripts/verify_results.py
 ```
 
-**macOS and Linux**
+macOS and Linux:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/download_data.py
-.venv/bin/python -m nbconvert --to notebook --execute --inplace notebooks/01_data_cleaning.ipynb notebooks/02_exploratory_analysis.ipynb notebooks/03_statistical_tests.ipynb notebooks/04_churn_model.ipynb
+.venv/bin/python -m nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 .venv/bin/python scripts/verify_results.py
 ```
 
-You can also open the notebooks in VS Code or Jupyter and run them in order, from 01 to 04.
+## Example
 
-## How the numbers were checked
+This code finds the 3 groups with the highest churn. It skips groups with fewer than 50 customers. Run it from the project folder.
 
-[verify_results.py](scripts/verify_results.py) calculates the main results again from the raw file. It uses only the Python standard library and not Pandas. All 68 checks pass, including the churn rates, the group tables, the chi-square statistics and every value in the clean file. It does not check the model.
+```python
+import pandas as pd
 
-## Limits
+customers = pd.read_csv("data/churn_clean.csv")
+groups = customers.groupby(["contract", "tenure_group", "internet_service"]).agg(
+    customers=("churn_flag", "size"),
+    churn_rate=("churn_flag", "mean"),
+)
+large_groups = groups[groups["customers"] >= 50]
+print(large_groups.sort_values("churn_rate", ascending=False).head(3).round(4))
+```
 
-- The data is a sample about a fictional company, so the results may not apply to a real one.
-- It is one snapshot, so it shows no trends over time.
-- The file does not contain the reason for leaving.
-- The results show relationships. They do not prove causes.
-- The model was tested only on this dataset and not on future customers.
+Output:
 
-More details: [docs/06_insights_and_recommendations.md](docs/06_insights_and_recommendations.md)
+```text
+                                              customers  churn_rate
+contract       tenure_group internet_service                       
+Month-to-month 0-12         Fiber optic             916      0.7020
+               13-24        Fiber optic             425      0.5059
+               25-48        Fiber optic             521      0.4338
+```
 
-## Data source and licence
+## Dataset
 
-The dataset is IBM Telco Customer Churn from the [IBM repository](https://github.com/IBM/telco-customer-churn-on-icp4d), which uses the Apache License 2.0. All columns are explained in [data/README.md](data/README.md).
+- **Name:** IBM Telco Customer Churn
+- **Source:** [IBM repository on GitHub](https://github.com/IBM/telco-customer-churn-on-icp4d)
+- **Size:** 7,043 customers and 21 columns
+- **Content:** customer profile, services, contract, payment method, charges, and whether the customer left
 
-## About this project
+Only a few things had to be cleaned. `TotalCharges` was stored as text with 11 blanks. These are the 11 customers with 0 months of tenure, so the blanks became 0. No customer was removed.
 
-Built with an AI coding assistant. Its working rules are in [CLAUDE.md](CLAUDE.md).
+More details: [all columns](data/README.md) and [cleaning steps](docs/02_data_cleaning.md).
 
-## Author
+## The model
 
-Tanmay Singh: [GitHub](https://github.com/TanmaySingh2711) | [LinkedIn](https://www.linkedin.com/in/tanmaysingh2711/)
+The model is a logistic regression, a simple method for yes or no questions. It is a small extra part of the project.
+
+- **Input:** 18 columns, such as tenure, contract, internet service and monthly charges
+- **Output:** a score for each customer. A higher score means more similarity to customers who left.
+- **Training:** 80% of the customers are used for training and 20% are kept for the final test.
+
+| Test on 1,409 customers | ROC-AUC | Recall | Precision | Accuracy |
+|---|---:|---:|---:|---:|
+| Always predict "stays" | 0.500 | 0.000 | 0.000 | 0.735 |
+| Logistic regression | 0.839 | 0.775 | 0.508 | 0.741 |
+
+In plain numbers, it found 290 of the 374 customers who left and missed 84. It also flagged 281 loyal customers by mistake, so about half of its warnings are wrong.
+
+Accuracy does not say much here. Always predicting "stays" is almost as accurate, but it finds nobody who left.
+
+Internet service, tenure and contract help the model most. More details: [churn model](docs/05_churn_model.md).
+
+## Tests and checks
+
+[verify_results.py](scripts/verify_results.py) uses only the Python standard library. It runs 68 checks on the data, churn rates, group tables and chi-square tests. It does not check the model.
+
+To run the code checks, install the two extra tools first.
+
+Windows (PowerShell):
+
+```powershell
+.venv\Scripts\python -m pip install --upgrade pip
+.venv\Scripts\python -m pip install --group dev
+.venv\Scripts\python -m ruff check .
+.venv\Scripts\python -m pytest
+```
+
+On macOS and Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
+
+[GitHub Actions](.github/workflows/ci.yml) runs all of these checks on every push. It also runs the 4 notebooks from top to bottom and makes sure that the data files stay the same.
+
+## Limitations
+
+- The company is fictional, so the results may not apply to a real one.
+- The data is one snapshot without dates. It cannot show trends or say when a customer will leave.
+- The data does not say why customers left. The results show relationships, not causes.
+- The model was not tested on newer customers and is not ready for real use.
+- The scripts and notebooks work with this dataset only. Another file would need changes in the code.
+
+## Contributing
+
+Found a mistake or have an idea? Please [open an issue](https://github.com/TanmaySingh2711/customer-churn-analysis/issues) and describe it.
+
+The project is not open source, so please ask in an issue before you change the code. If we agree on a change:
+
+1. Fork the repository.
+2. Create a branch.
+3. Make your change and run the checks above.
+4. Commit it and open a pull request.
+
+## License
+
+**Project:** Copyright (c) 2026 Tanmay Singh. All rights reserved. You may read the project and run it on your own computer to review it. Any other use needs written permission. See [LICENSE](LICENSE).
+
+**Data:** the two CSV files use the Apache License 2.0. See [data/LICENSE](data/LICENSE).
+
+## Author and credits
+
+**Tanmay Singh:** [GitHub](https://github.com/TanmaySingh2711) | [LinkedIn](https://www.linkedin.com/in/tanmaysingh2711/)
+
+- The dataset comes from [IBM](https://github.com/IBM/telco-customer-churn-on-icp4d).
+- The project was built with an AI coding assistant. Its working rules are in [CLAUDE.md](CLAUDE.md).

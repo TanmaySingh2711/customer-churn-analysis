@@ -1,0 +1,24 @@
+Copyright (c) 2026 Tanmay Singh. All rights reserved.
+
+This project is public so that recruiters, interviewers and reviewers can read
+it. No open source licence is granted.
+
+You may:
+- read the files on GitHub
+- download and run the project on your own computer, only to review it
+
+Without written permission from the author, you may not:
+- copy, change, publish or share this project or parts of it
+- use it in another project, product, course work or portfolio
+- present it as your own work
+- sell it or use it for commercial purposes
+
+Exceptions:
+- The dataset data/Telco-Customer-Churn.csv comes from IBM and uses the Apache
+  License 2.0. The file data/churn_clean.csv is a changed version of it, under
+  the same licence. See data/LICENSE and data/README.md. The terms above do not
+  limit your rights to this data.
+- The GitHub Terms of Service give other GitHub users some rights for public
+  repositories, such as viewing and forking on GitHub.
+
+The project is provided "as is", without any warranty.
