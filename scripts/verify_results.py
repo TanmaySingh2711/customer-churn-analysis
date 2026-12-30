@@ -73,6 +73,19 @@ EXPECTED_RATES = {
     ("online_security", "No"): 41.77,
     ("online_security", "Yes"): 14.61,
 }
+# Chi-square statistic and Cramer's V, calculated separately by the reviewer
+EXPECTED_TESTS = {
+    "contract": (1184.60, 0.410),
+    "internet_service": (732.31, 0.322),
+    "payment_method": (648.14, 0.303),
+    "online_security": (435.06, 0.281),
+    "tech_support": (415.47, 0.274),
+    "paperless_billing": (259.16, 0.192),
+    "dependents": (189.94, 0.164),
+    "senior_citizen": (160.35, 0.151),
+    "partner": (159.41, 0.150),
+    "gender": (0.52, 0.009),
+}
 # Every table in the analysis: grouping columns, and whether it uses internet customers only
 TABLES = [
     (["contract"], False),
@@ -151,6 +164,19 @@ def count_groups(rows, columns, internet_only=False):
     return {key: tuple(value) for key, value in groups.items()}
 
 
+def chi_square(groups):
+    """Return the chi-square statistic and Cramer's V for {group: (customers, churned)}."""
+    total = sum(customers for customers, _ in groups.values())
+    churn_rate = sum(left for _, left in groups.values()) / total
+    statistic = 0
+    for customers, left in groups.values():
+        expected_left = customers * churn_rate
+        expected_stayed = customers - expected_left
+        gap = left - expected_left
+        statistic += gap**2 / expected_left + gap**2 / expected_stayed
+    return statistic, (statistic / total) ** 0.5
+
+
 def values(rows, column, churn_flag=None):
     return [row[column] for row in rows if churn_flag is None or row["churn_flag"] == churn_flag]
 
@@ -194,6 +220,12 @@ def main():
     rate = left / customers * 100
     passed = customers == 916 and close(rate, 70.20)
     check("Month-to-month + 0-12 + Fiber optic", passed, f"{customers} customers, {rate:.2f}%")
+
+    print("--- Chi-square tests, calculated from the raw file")
+    for column, (expected_statistic, expected_v) in EXPECTED_TESTS.items():
+        statistic, cramers_v = chi_square(count_groups(raw, [column], column in ADDONS))
+        passed = close(statistic, expected_statistic) and round(cramers_v, 3) == expected_v
+        check(column, passed, f"chi-square {statistic:.2f}, Cramer's V {cramers_v:.3f}")
 
     print("--- All analysis tables, raw file against clean file")
     for columns, internet_only in TABLES:

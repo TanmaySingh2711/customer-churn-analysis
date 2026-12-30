@@ -214,4 +214,4 @@ The gap is the difference between the highest and the lowest churn rate, in perc
 
 - Gender has the smallest gap of all factors (0.76).
 - Factors with many groups can show a larger gap more easily, so this is a guide and not a final ranking.
-- The factors overlap. For example, many new customers also have month-to-month contracts. Statistical tests and a simple model will come next.
+- The factors overlap. For example, many new customers also have month-to-month contracts. The [statistical tests](04_statistical_tests.md) and the [simple model](05_churn_model.md) look at this further.

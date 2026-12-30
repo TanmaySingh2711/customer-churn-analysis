@@ -7,7 +7,11 @@
 | 1 | Define the project and set up | Done |
 | 2 | Understand and clean the data: [02_data_cleaning.md](02_data_cleaning.md) | Done |
 | 3 | Explore the data, questions 1 to 9: [03_exploratory_analysis.md](03_exploratory_analysis.md) | Done |
-| Next | Statistical tests, and the model for question 10 | Not started |
+| 4 | Test the findings with statistics: [04_statistical_tests.md](04_statistical_tests.md) | Done |
+| 5 | Simple model for question 10: [05_churn_model.md](05_churn_model.md) | Done |
+| 6 | Present the results: [06_insights_and_recommendations.md](06_insights_and_recommendations.md) and [README.md](../README.md) | Done |
+
+The project is complete.
 
 ## A. Business problem
 
@@ -33,13 +37,13 @@ A telecom company is losing customers. It wants to know which customers leave, a
 |---|---|---|---|---|
 | 1 | What is the overall churn rate, and how much monthly revenue is linked to customers who left? | Shows the size of the problem | Churn, MonthlyCharges | Churn rate and sum, summary table |
 | 2 | How does churn differ by contract type? | Shows whether longer contracts should be promoted | Contract, Churn | Churn rate by group, bar chart, chi-square test |
-| 3 | How does churn change with tenure? | Shows at which stage customers need the most attention | tenure, Churn | Tenure groups, line or bar chart, Mann-Whitney U test |
-| 4 | Do customers who left pay higher monthly charges than customers who stayed? | Helps to review prices and offers | MonthlyCharges, Churn | Median comparison, box plot, Mann-Whitney U test |
+| 3 | How does churn change with tenure? | Shows at which stage customers need the most attention | tenure, Churn | Tenure groups, line chart by month, Mann-Whitney U test |
+| 4 | Do customers who left pay higher monthly charges than customers who stayed? | Helps to review prices and offers | MonthlyCharges, Churn | Median comparison, histogram, Mann-Whitney U test |
 | 5 | How does churn differ by internet service type? | Shows which service needs a closer look | InternetService, Churn | Churn rate by group, bar chart, chi-square test |
-| 6 | Which add-on services, such as Online Security and Tech Support, go with lower churn? | Helps to choose which add-ons to promote | OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies, InternetService, Churn | Churn rate with and without each add-on, internet customers only, grouped bar chart |
-| 7 | How does churn differ by payment method and paperless billing? | Shows whether the billing process needs attention | PaymentMethod, PaperlessBilling, Churn | Churn rate by group, bar chart, chi-square test |
+| 6 | Which add-on services, such as Online Security and Tech Support, go with lower churn? | Helps to choose which add-ons to promote | OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies, InternetService, Churn | Churn rate with and without each add-on, internet customers only, grouped bar chart, chi-square test for two add-ons |
+| 7 | How does churn differ by payment method and paperless billing? | Shows whether the billing process needs attention | PaymentMethod, PaperlessBilling, Contract, Churn | Churn rate by group, heatmap, chi-square test |
 | 8 | How does churn differ by customer profile: gender, senior citizen, partner and dependents? | Helps to choose the right audience for retention offers | gender, SeniorCitizen, Partner, Dependents, Churn | Churn rate by group, bar charts, chi-square test |
-| 9 | Which combinations of contract, tenure and internet service have the highest churn, with enough customers to trust the result? | Gives a clear list of groups to act on first | Contract, tenure, InternetService, Churn | Grouped table with customer counts, heatmap |
+| 9 | Which combinations of contract, tenure and internet service have the highest churn, with enough customers to trust the result? | Gives a clear list of groups to act on first | Contract, tenure, InternetService, Churn | Grouped table with customer counts, heatmap, confidence interval |
 | 10 | Which factors help most to predict churn, and how well does a simple model work? | Shows whether customers at risk can be found early | All columns except customerID, with Churn as the target | Logistic regression, compared with a simple baseline |
 
 ## C. Definitions
@@ -66,11 +70,11 @@ The project is mainly analysis. The model is a small extra part.
 - This file does not contain the reason why a customer left.
 - A relationship is not proof of a cause. For example, customers with Tech Support may leave less for other reasons.
 
-## F. Planned notebooks
+## F. Notebooks
 
 | Notebook | Purpose | Questions |
 |---|---|---|
-| 01_data_cleaning.ipynb | Check and clean the raw data | Prepares the data for all questions |
-| 02_exploratory_analysis.ipynb | Churn rates and charts | 1 to 9 |
-| 03_statistical_tests.ipynb | Statistical tests of the main differences | 2 to 8 |
-| 04_churn_model.ipynb | Simple prediction model | 10 |
+| [01_data_cleaning.ipynb](../notebooks/01_data_cleaning.ipynb) | Check and clean the raw data | Prepares the data for all questions |
+| [02_exploratory_analysis.ipynb](../notebooks/02_exploratory_analysis.ipynb) | Churn rates and charts | 1 to 9 |
+| [03_statistical_tests.ipynb](../notebooks/03_statistical_tests.ipynb) | Statistical tests, effect sizes and confidence intervals | 2 to 9 |
+| [04_churn_model.ipynb](../notebooks/04_churn_model.ipynb) | Simple prediction model | 10 |
