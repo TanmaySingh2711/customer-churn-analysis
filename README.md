@@ -317,5 +317,4 @@ The project is not open source, so please ask in an issue before you change the 
 
 **Tanmay Singh:** [GitHub](https://github.com/TanmaySingh2711) | [LinkedIn](https://www.linkedin.com/in/tanmaysingh2711/)
 
-- The dataset comes from [IBM](https://github.com/IBM/telco-customer-churn-on-icp4d).
-- The project was built with an AI coding assistant. Its working rules are in [CLAUDE.md](CLAUDE.md).
+The dataset comes from [IBM](https://github.com/IBM/telco-customer-churn-on-icp4d).

@@ -5,4 +5,5 @@ __pycache__/
 
 # Private files
 notes/
-.claude/settings.local.json
+.claude/
+CLAUDE.md
