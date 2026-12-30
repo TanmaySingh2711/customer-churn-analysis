@@ -10,7 +10,7 @@
 - **SHA-256:** `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`
 
 To download the file again and check it, run `python scripts/download_data.py` from the project root.
-The raw file is never edited. Cleaned data will go to `processed/`.
+The raw file is never edited. The cleaned file is `processed/churn_clean.csv`. Its changes and new columns are explained in [docs/02_data_cleaning.md](../docs/02_data_cleaning.md).
 
 ## Columns
 

@@ -1,5 +1,14 @@
 # Project Definition: Customer Churn Analysis
 
+## Status
+
+| Objective | Work | Status |
+|---|---|---|
+| 1 | Define the project and set up | Done |
+| 2 | Understand and clean the data: [02_data_cleaning.md](02_data_cleaning.md) | Done |
+| 3 | Explore the data, questions 1 to 9: [03_exploratory_analysis.md](03_exploratory_analysis.md) | Done |
+| Next | Statistical tests, and the model for question 10 | Not started |
+
 ## A. Business problem
 
 A telecom company is losing customers. It wants to know which customers leave, and where to act first.
